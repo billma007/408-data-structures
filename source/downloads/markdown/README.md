@@ -1,0 +1,23 @@
+# 408 数据结构 C++ 教程
+
+[完整 Markdown](full-guide.md)
+
+- [先学会读讲义里的 C++](cpp-basics.md)
+- [顺序表](sequence-list.md)
+- [单链表](linked-list.md)
+- [双链表、循环链表与静态链表](other-lists.md)
+- [栈](stack.md)
+- [队列](queue.md)
+- [朴素匹配与 KMP](kmp.md)
+- [二叉树](binary-tree.md)
+- [线索二叉树](thread-tree.md)
+- [哈夫曼树](huffman.md)
+- [并查集](union-find.md)
+- [图的存储、遍历与应用](graph.md)
+- [顺序、折半与分块查找](search.md)
+- [二叉排序树 BST](bst.md)
+- [平衡二叉树 AVL](avl.md)
+- [B 树](btree.md)
+- [散列表 Hash](hash.md)
+- [各种内部排序](internal-sort.md)
+- [讲义对照与验证](verification.md)

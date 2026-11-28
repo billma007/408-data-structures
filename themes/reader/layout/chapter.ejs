@@ -1,0 +1,33 @@
+<main id="main" class="chapter-layout">
+  <% const chapters = site.data.chapters;
+     const position = chapters.findIndex(chapter => chapter.slug === page.slug);
+     const chapter = chapters[position];
+     const previous = chapters[position - 1];
+     const next = chapters[position + 1]; %>
+  <details class="sidebar" open>
+    <summary>章节目录</summary>
+    <nav aria-label="章节目录">
+      <ol>
+        <% for (const item of chapters) { %>
+          <li><a href="<%= url_for(`chapters/${item.slug}/`) %>" <% if (item.slug === page.slug) { %>aria-current="page"<% } %>><%= item.title %></a></li>
+        <% } %>
+      </ol>
+    </nav>
+  </details>
+  <article>
+    <h1><%= page.title %></h1>
+    <div class="actions part-tools">
+      <a href="<%= url_for(`downloads/markdown/${chapter.slug}.md`) %>" download>下载本章 Markdown</a>
+      <% if (chapter.code) { %>
+        <a href="<%= url_for(`downloads/code/${chapter.code}`) %>" download>下载 C++ 源码</a>
+      <% } %>
+    </div>
+    <% const outline = toc(page.content, { list_number: false, min_depth: 2, max_depth: 3 }); %>
+    <% if (outline) { %><details class="contents"><summary>本章小节</summary><%- outline %></details><% } %>
+    <div class="prose"><%- page.content %></div>
+    <nav class="chapter-nav" aria-label="前后章节">
+      <% if (previous) { %><a rel="prev" href="<%= url_for(`chapters/${previous.slug}/`) %>">上一章 · <%= previous.title %></a><% } %>
+      <% if (next) { %><a rel="next" href="<%= url_for(`chapters/${next.slug}/`) %>">下一章 · <%= next.title %></a><% } %>
+    </nav>
+  </article>
+</main>

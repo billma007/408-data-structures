@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= page.layout === 'index' ? config.title : `${page.title} · ${config.title}` %></title>
+  <meta name="description" content="<%= config.description %>">
+  <link rel="canonical" href="<%= config.url.replace(/\/$/, '') + '/' + (page.layout === 'index' ? '' : `chapters/${page.slug}/`) %>">
+  <link rel="stylesheet" href="<%= url_for('reader.css') %>">
+  <script src="<%= url_for('reader.js') %>" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-head">
+    <div class="mast">
+      <strong><a href="<%= url_for('/') %>"><%= config.title %></a></strong>
+      <nav aria-label="站点导航">
+        <a href="<%= url_for('/') %>">教程目录</a>
+        <a href="https://github.com/billma007/408-data-structures">GitHub</a>
+        <a href="https://billma.top/">Bill Ma 的博客</a>
+      </nav>
+    </div>
+  </header>
+  <%- body %>
+</body>
+</html>

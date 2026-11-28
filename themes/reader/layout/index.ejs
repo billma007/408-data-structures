@@ -1,0 +1,25 @@
+<main id="main" class="landing">
+  <section class="intro">
+    <h1><%= config.title %></h1>
+    <%- page.content %>
+    <div class="actions">
+      <a class="primary" href="<%= url_for('chapters/cpp-basics/') %>">从 C++ 基础开始</a>
+      <a href="<%= url_for('downloads/markdown/full-guide.md') %>" download>下载完整 Markdown</a>
+      <a href="https://github.com/billma007/408-data-structures/tree/main/source/downloads/code">查看 17 份 C++ 源码</a>
+    </div>
+  </section>
+  <% const chapters = site.data.chapters;
+     const groups = [...new Set(chapters.map(chapter => chapter.group))]; %>
+  <div class="groups">
+    <% for (const group of groups) { %>
+      <section class="group">
+        <h2><%= group %></h2>
+        <ul>
+          <% for (const chapter of chapters.filter(item => item.group === group)) { %>
+            <li><a href="<%= url_for(`chapters/${chapter.slug}/`) %>"><%= chapter.title %></a></li>
+          <% } %>
+        </ul>
+      </section>
+    <% } %>
+  </div>
+</main>
